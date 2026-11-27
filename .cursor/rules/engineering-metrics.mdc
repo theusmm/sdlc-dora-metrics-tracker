@@ -1,0 +1,19 @@
+---
+description: Rules and context for calculating DORA and Flow metrics in this repository
+globs: ["**/*.ts", "**/*.tsx", "**/*.sql"]
+---
+
+# Engineering Excellence Standards
+
+## Domain Definitions
+When generating SQL queries or TypeScript logic for SDLC metrics, strictly adhere to these formulas:
+1. **Deployment Frequency:** Count of successful production deployments per week/day.
+2. **Lead Time for Changes:** Average time (in hours) from `first_commit_at` to `deployed_at`.
+3. **Change Failure Rate (CFR):** `(Failed deployments / Total deployments) * 100`.
+4. **Mean Time to Recovery (MTTR):** Average time (in hours) from `incident_opened_at` to `incident_resolved_at`.
+5. **Cycle Time:** Time from `pr_opened_at` to `pr_merged_at` (focus on identifying code review bottlenecks).
+
+## Coding & Architecture Rules
+- Use strict TypeScript interfaces for all metric payloads.
+- Keep SQL queries explicit and readable (avoid heavy ORMs) to demonstrate analytical clarity.
+- Every new metric card must display: Current Value, Industry Benchmark (Elite/High/Medium/Low), and an Actionable Recommendation.
